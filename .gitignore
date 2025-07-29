@@ -13,7 +13,7 @@ Makefile.in
 *.log
 /aclocal.m4
 config.status
-/configure
+/configure*
 libtool
 *.o
 *.so

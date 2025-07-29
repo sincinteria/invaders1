@@ -22,6 +22,25 @@ AC_PROG_RANLIB
 AM_PROG_AR
 LT_INIT
 AC_CONFIG_MACRO_DIRS([m4])
+
+# Detect platform and compiler for conditional compilation flags
+case "${host_os}" in
+    darwin*)
+        # macOS - disable sanitizers as they can cause issues
+        use_sanitizers=no
+        ;;
+    linux*)
+        # Linux - enable sanitizers for better debugging
+        use_sanitizers=yes
+        ;;
+    *)
+        # Other platforms - default to no sanitizers for safety
+        use_sanitizers=no
+        ;;
+esac
+
+AM_CONDITIONAL([USE_SANITIZERS], [test "x$use_sanitizers" = "xyes"])
+
 # We can add more checks in this section
 
 # Tells automake to create a Makefile
